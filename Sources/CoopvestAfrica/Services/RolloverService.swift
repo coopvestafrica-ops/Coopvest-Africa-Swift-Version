@@ -169,7 +169,10 @@ public class RolloverService {
         
         if let dict = response as? [String: Any] {
             let guarantors = (dict["guarantors"] as? [[String: Any]])?.map { parseGuarantor(from: $0) } ?? []
-            let newGuarantor = dict["new_guarantor"] as? [String: Any].flatMap { parseGuarantor(from: $0) }
+            var newGuarantor: RolloverGuarantor? = nil
+            if let guarantorDict = dict["new_guarantor"] as? [String: Any] {
+                newGuarantor = parseGuarantor(from: guarantorDict)
+            }
             
             return GuarantorReplaceResult(
                 success: dict["success"] as? Bool ?? false,
